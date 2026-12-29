@@ -25,6 +25,8 @@ jobs:
           zig build
           sh tests/redirection.sh
           zig build test --summary all
+          sh tests/fresh.sh >"$RUNNER_TEMP/fresh.log" 2>&1 || { cat "$RUNNER_TEMP/fresh.log"; exit 1; }
+          grep -F '13/13 tests passed' "$RUNNER_TEMP/fresh.log"
           zig build test -Doptimize=ReleaseSafe --summary all
       - name: Pin the reference runtime
         run: |

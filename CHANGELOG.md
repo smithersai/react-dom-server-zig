@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show how to rerun the native suite after a cached upgrade without clearing the existing build cache.
+
 - Preserve the current output position when another command has already written to the same file. The library API is unchanged.
 
 ## 0.1.0

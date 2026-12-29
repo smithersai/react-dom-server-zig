@@ -21,7 +21,7 @@ zig-out/bin/react-markup <<'JSON'
 JSON
 ```
 
-Expect 13 passing tests. The command prints one JSON string per line.
+A clean run reports 13 passing tests. The command prints one JSON string per line.
 
 ```text
 "<p>A &amp; B</p>"
@@ -43,6 +43,25 @@ Expect exit code 2, empty standard output and
 `"0"` with `"p"` and expect `"<p></p>"` on standard output.
 With a batch, output from earlier valid lines remains on standard
 output. The command stops at the first error.
+
+## Verify an upgrade with a warm cache
+
+After switching revisions, run `zig build` again and repeat the two
+requests above. Compare their output byte for byte with the saved lines.
+The test binary can stay unchanged across a CLI update. In that case
+`zig build test --summary all` can show `run test cached` without a count.
+
+To execute the suite again and see the count, run this from the library
+directory. It uses a new local test cache and removes it on exit. Your
+existing build cache and saved output stay in place.
+
+```sh
+sh tests/fresh.sh
+```
+
+Expect `13/13 tests passed`. A failing test still exits with a nonzero
+status. To roll back, return to the previous revision, rebuild, and
+compare the two saved results again.
 
 ## Write several markup fragments to one file
 
