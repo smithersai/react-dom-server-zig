@@ -44,6 +44,20 @@ Expect exit code 2, empty standard output and
 With a batch, output from earlier valid lines remains on standard
 output. The command stops at the first error.
 
+## Write several markup fragments to one file
+
+Run the commands in order when they share an output file. A grouped
+redirect opens the file once. Each command starts at the position left
+by the preceding command. Use `>>` to append from a later shell command.
+
+After `zig build`, run `sh tests/redirection.sh` from the repository root.
+It compares a group of two commands and an append with the same three
+results saved independently. Success is silent. The check uses a temporary
+directory and removes it on exit. Repeat it after upgrading before using
+grouped output. To roll back, restore the old revision and build again.
+With the older executable, save each result separately and concatenate
+the files in order.
+
 ## Import the module
 
 Create an empty directory next to `react-dom-server-zig`. Run

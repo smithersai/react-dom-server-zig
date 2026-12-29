@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- Preserve the current output position when another command has already written to the same file. The library API is unchanged.
+
 ## 0.1.0
 
 - Render plain text and ordinary HTML elements with ordered string props.

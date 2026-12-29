@@ -92,7 +92,7 @@ pub fn main(init: std.process.Init) !u8 {
     var buf: [max_line + 1]u8 = undefined;
     var input = std.Io.File.stdin().readerStreaming(init.io, &buf);
     var dst: [8192]u8 = undefined;
-    var output = std.Io.File.stdout().writer(init.io, &dst);
+    var output = std.Io.File.stdout().writerStreaming(init.io, &dst);
     var number: usize = 1;
     while (true) : (number += 1) {
         const line = (input.interface.takeDelimiter('\n') catch |err| return fail(number, err)) orelse break;

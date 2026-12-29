@@ -23,6 +23,7 @@ jobs:
         run: |
           zig fmt --check build.zig build.zig.zon src tests
           zig build
+          sh tests/redirection.sh
           zig build test --summary all
           zig build test -Doptimize=ReleaseSafe --summary all
       - name: Pin the reference runtime
